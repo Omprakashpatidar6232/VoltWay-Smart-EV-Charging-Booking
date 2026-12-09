@@ -4,7 +4,6 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const path = require("path");
 
-
 // Load environment variables from backend/.env
 dotenv.config({ path: path.join(__dirname, ".env") });
 
@@ -20,31 +19,59 @@ const bookingRoutes = require("./routes/bookingRoutes");
 // Initialize Express app
 const app = express();
 
-// Middleware
+// ------------------------------------
+// CORS CONFIGURATION
+// ------------------------------------
 
-// Middleware
+const allowedOrigins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "https://voltway-smart-ev-charging.web.app",
+    "https://voltway-smart-ev-charging-booking-f.vercel.app"
+];
 
-app.use(cors({
-    origin: [
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-        "https://voltway-smart-ev-charging.web.app",
-        "https://voltway-smart-ev-charging-booking-f.vercel.app"
-    ],
-    credentials: true
-}));
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            console.log("Blocked by CORS:", origin);
+            callback(null, false);
+        }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+// Apply CORS before API routes
+app.use(cors(corsOptions));
+
+// Handle preflight requests
+app.options(/.*/, cors(corsOptions));
+
+// ------------------------------------
+// BODY PARSING MIDDLEWARE
+// ------------------------------------
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// API routes
+// ------------------------------------
+// API ROUTES
+// ------------------------------------
+
 app.use("/api/auth", authRoutes);
 app.use("/api/stations", stationRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/bookings", bookingRoutes);
 
-// Serve frontend files
+// ------------------------------------
+// SERVE FRONTEND FILES
+// ------------------------------------
+
 const frontendPath = path.join(__dirname, "..", "frontend");
+
 app.use(express.static(frontendPath));
 
 // Default route
@@ -52,10 +79,12 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(frontendPath, "index.html"));
 });
 
-// Port
+// ------------------------------------
+// START SERVER
+// ------------------------------------
+
 const PORT = process.env.PORT || 5000;
 
-// Connect database and start server
 const startServer = async () => {
     try {
         await connectDB();
@@ -70,4 +99,3 @@ const startServer = async () => {
 };
 
 startServer();
-
