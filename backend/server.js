@@ -23,17 +23,17 @@ const app = express();
 // Middleware
 
 // Middleware
+
 app.use(cors({
     origin: [
         "http://127.0.0.1:5500",
         "http://localhost:5500",
         "https://voltway-smart-ev-charging.web.app",
-
-        // Your actual Vercel domain
-        "https://cafe-website-project-sigma.vercel.app"
+        "https://voltway-smart-ev-charging-booking-f.vercel.app"
     ],
     credentials: true
 }));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -70,3 +70,4 @@ const startServer = async () => {
 };
 
 startServer();
+
