@@ -1,0 +1,1455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoltWay - Find EV Charging Stations</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f9f5;
+            color: #172117;
+            min-height: 100vh;
+            transform: none;
+        }
+
+        /* NAVBAR */
+
+        header {
+            width: 100%;
+            min-height: 80px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo img {
+            width: 175px;
+            height: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #75b82a;
+        }
+
+        .quote-btn {
+            padding: 12px 22px;
+            background: #75b82a;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .quote-btn:hover {
+            background: #5b941c;
+        }
+
+        /* JOURNEY HERO */
+
+        .hero {
+            min-height: calc(100vh - 120px);
+            padding: 65px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background:
+                radial-gradient(circle at 85% 20%, #e6f5d5 0, transparent 35%),
+                #f7f9f5;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 570px;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: #e8f5dc;
+            color: #5b941c;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(34px, 4.5vw, 54px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 span {
+            color: #75b82a;
+        }
+
+        .hero-content p {
+            color: #6b7468;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #45513f;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e5f4d7;
+        }
+
+        /* BOOKING FORM */
+
+        .booking-card {
+            flex: 1;
+            max-width: 440px;
+            background: white;
+            padding: 38px;
+            border-radius: 22px;
+            box-shadow: 0 15px 50px rgba(34,60,20,0.10);
+        }
+
+        .card-heading {
+            margin-bottom: 28px;
+        }
+
+        .card-heading h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .card-heading p {
+            font-size: 13px;
+            color: #899087;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #3c4738;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e1e7dc;
+            border-radius: 10px;
+            padding: 0 15px;
+        }
+
+        .input-box:focus-within {
+            border-color: #75b82a;
+            box-shadow: 0 0 0 3px rgba(117,184,42,0.12);
+        }
+
+        .input-box span {
+            font-size: 18px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 15px 0;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            background: transparent;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: #75b82a;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #5b941c;
+            transform: translateY(-2px);
+        }
+
+        .card-footer {
+            text-align: center;
+            font-size: 11px;
+            color: #92998e;
+            margin-top: 18px;
+        }
+
+        /* STATION SECTION */
+
+        #stationSection {
+            display: none;
+            padding: 55px 8% 75px;
+            background: #f6f9f3;
+        }
+
+        .station-hero {
+            margin-bottom: 35px;
+        }
+
+        .station-hero h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            margin-bottom: 12px;
+        }
+
+        .station-hero h1 span {
+            color: #75b82a;
+        }
+
+        .station-hero p {
+            color: #7c8676;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .journey-summary {
+            background: white;
+            border: 1px solid #e9eee4;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .journey-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .journey-info p {
+            color: #8b9485;
+            font-size: 11px;
+        }
+
+        .journey-info strong {
+            display: block;
+            color: #34402f;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .change-btn {
+            background: #e8f5dc;
+            color: #5b941c;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .change-btn:hover {
+            background: #d9edc8;
+        }
+
+        .station-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .station-heading h2 {
+            font-size: 23px;
+        }
+
+        .station-count {
+            font-size: 12px;
+            color: #5b941c;
+            background: #e7f4dc;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 450px;
+            padding: 0 16px;
+            background: white;
+            border: 1px solid #e3eadd;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 0;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        /* STATION CARDS */
+
+        #pumpList {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .pump-card {
+            background: white;
+            border: 1px solid #e9eee4;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 6px 22px rgba(30,55,20,0.04);
+            transition: 0.3s;
+        }
+
+        .pump-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(30,55,20,0.09);
+        }
+
+        .station-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .station-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e9f5df;
+            font-size: 25px;
+        }
+
+        .status {
+            padding: 6px 11px;
+            border-radius: 30px;
+            background: #e5f6e9;
+            color: #239447;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status.unavailable {
+            background: #ffe5e5;
+            color: #d32f2f;
+        }
+
+        .pump-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .station-location {
+            font-size: 12px;
+            color: #8b9485;
+            margin-bottom: 14px;
+        }
+
+        .station-phone {
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .station-phone a {
+            text-decoration: none;
+            color: #5b941c;
+        }
+
+        .station-details {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-top: 1px solid #edf0e9;
+            border-bottom: 1px solid #edf0e9;
+            margin-bottom: 20px;
+        }
+
+        .detail {
+            font-size: 11px;
+            color: #8b9485;
+        }
+
+        .detail strong {
+            display: block;
+            color: #34402f;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .book-station-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #75b82a;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .book-station-btn:hover {
+            background: #5b941c;
+        }
+
+        .book-station-btn:disabled {
+            background: #aeb7a5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            color: #7c8676;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #172719;
+            color: #d9e5d2;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            #pumpList {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 50px 5%;
+            }
+
+            header {
+                padding: 15px 5%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                padding: 10px 0;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 45px 6%;
+            }
+
+            .booking-card {
+                max-width: 100%;
+                width: 100%;
+                padding: 28px;
+            }
+
+            #stationSection {
+                padding: 40px 5%;
+            }
+
+            #pumpList {
+                grid-template-columns: 1fr;
+            }
+
+            .journey-summary {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .station-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            <img src="./assets/images/VoltWay-Logo.png" alt="VoltWay Logo">
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="index.html#services">SERVICES</a>
+            <a href="index.html#aboutus">ABOUT</a>
+            <a href="index.html#contact">CONTACT</a>
+            <a href="mybooking.html">MY BOOKINGS</a>
+        </nav>
+
+        <a href="index.html#contact" class="quote-btn">
+            GET A QUOTE →
+        </a>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 1: JOURNEY SEARCH -->
+    <!-- ================================= -->
+
+    <main class="hero" id="journeySection">
+
+        <div class="hero-content">
+
+            <span class="tagline">⚡ SMARTER WAY TO CHARGE</span>
+
+            <h1>
+                Find Your Nearest
+                <span>EV Charging</span>
+                Station
+            </h1>
+
+            <p>
+                Plan your journey with VoltWay. Discover nearby electric
+                vehicle charging stations, find convenient routes and make
+                your EV journey smarter and easier.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span class="feature-icon">📍</span>
+                    Nearby Stations
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">🗺️</span>
+                    Smart Routes
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">⚡</span>
+                    Easy Charging
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOURNEY FORM -->
+
+        <div class="booking-card">
+
+            <div class="card-heading">
+                <h2>Plan Your Journey</h2>
+                <p>Enter your starting point and destination.</p>
+            </div>
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+
+                    <label for="fromLocation">Starting Point</label>
+
+                    <div class="input-box">
+                        <span>📍</span>
+
+                        <input
+                            type="text"
+                            id="fromLocation"
+                            placeholder="Enter starting location"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="toLocation">Destination</label>
+
+                    <div class="input-box">
+                        <span>🏁</span>
+
+                        <input
+                            type="text"
+                            id="toLocation"
+                            placeholder="Enter destination"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="book-btn" id="findBtn">
+                    Find Charging Stations →
+                </button>
+
+            </form>
+
+            <div class="card-footer">
+                ⚡ Make every journey smarter with VoltWay
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 2: STATION LIST -->
+    <!-- ================================= -->
+
+    <section id="stationSection">
+
+        <div class="station-hero">
+
+            <span class="tagline">⚡ VOLTWAY CHARGING NETWORK</span>
+
+            <h1>
+                Find Your <span>Charging Station</span>
+            </h1>
+
+            <p>
+                Explore electric vehicle charging stations available
+                along your selected driving route.
+                Choose a station to continue your booking.
+            </p>
+
+        </div>
+
+
+        <!-- SELECTED JOURNEY -->
+
+        <div class="journey-summary">
+
+            <div class="journey-info">
+
+                <div>
+                    <p>STARTING POINT</p>
+                    <strong id="displayFrom">-</strong>
+                </div>
+
+                <div>
+                    <p>DESTINATION</p>
+                    <strong id="displayTo">-</strong>
+                </div>
+
+            </div>
+
+            <button class="change-btn" id="changeJourneyBtn">
+                ✏ Change Journey
+            </button>
+
+        </div>
+
+
+        <!-- STATION HEADING -->
+
+        <div class="station-heading">
+
+            <h2>Available Stations</h2>
+
+            <span class="station-count" id="stationCount">
+                0 Stations
+            </span>
+
+        </div>
+
+
+        <!-- SEARCH STATIONS -->
+
+        <div class="search-box">
+            <span>🔍</span>
+
+            <input
+                type="text"
+                id="searchStation"
+                placeholder="Search charging stations..."
+            >
+        </div>
+
+
+        <!-- STATION CARDS -->
+
+        <div id="pumpList">
+
+            <div class="empty-message">
+                Enter your journey to find stations.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 VoltWay. All Rights Reserved.
+    </footer>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script>
+
+        const bookingForm = document.getElementById("bookingForm");
+
+        const journeySection =
+            document.getElementById("journeySection");
+
+        const stationSection =
+            document.getElementById("stationSection");
+
+        const listContainer =
+            document.getElementById("pumpList");
+
+        const searchInput =
+            document.getElementById("searchStation");
+
+        const stationCount =
+            document.getElementById("stationCount");
+
+        const findBtn =
+            document.getElementById("findBtn");
+
+        let pumps = [];
+
+        // Distance allowed between station and driving route.
+        const ROUTE_TOLERANCE = 500;
+
+
+        // ------------------------------------
+        // HELPER: SHOW MESSAGE
+        // ------------------------------------
+
+        function showMessage(message) {
+
+            const div = document.createElement("div");
+
+            div.className = "empty-message";
+            div.textContent = message;
+
+            listContainer.replaceChildren(div);
+        }
+
+
+        // ------------------------------------
+        // GET LOCATION COORDINATES USING PHOTON
+        // ------------------------------------
+
+        async function getCoordinates(locationName) {
+
+            const query =
+                `${locationName}, Bhopal, Madhya Pradesh, India`;
+
+            const url =
+                `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`;
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to find location: " + locationName
+                );
+            }
+
+            const data = await response.json();
+
+            if (!data.features || data.features.length === 0) {
+                throw new Error(
+                    "Location not found: " + locationName
+                );
+            }
+
+            const feature = data.features.find(item => {
+
+                const p = item.properties || {};
+
+                return (
+                    (p.city || "").toLowerCase().includes("bhopal") ||
+                    (p.state || "").toLowerCase().includes("madhya pradesh")
+                );
+
+            }) || data.features[0];
+
+            const [lng, lat] =
+                feature.geometry.coordinates;
+
+            return { lat, lng };
+        }
+
+
+        // ------------------------------------
+        // GET DRIVING ROUTE USING OSRM(Open Source Routing Machine)
+        // ------------------------------------
+
+        async function getRoute(start, destination) {
+
+            const url =
+                `https://router.project-osrm.org/route/v1/driving/${start.lng},${start.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson`;
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Unable to calculate route.");
+            }
+
+            const data = await response.json();
+
+            if (data.code !== "Ok" || !data.routes.length) {
+                throw new Error("No route found.");
+            }
+
+            return data.routes[0].geometry.coordinates;
+        }
+
+
+        // ------------------------------------
+        // CHECK VALID STATION COORDINATES
+        // ------------------------------------
+
+        function validCoordinates(coordinates) {
+
+            if (!Array.isArray(coordinates) || coordinates.length < 2) {
+                return false;
+            }
+
+            const lng = Number(coordinates[0]);
+            const lat = Number(coordinates[1]);
+
+            return (
+                Number.isFinite(lng) &&
+                Number.isFinite(lat) &&
+                lng >= -180 && lng <= 180 &&
+                lat >= -90 && lat <= 90
+            );
+        }
+
+
+        // ------------------------------------
+        // DISTANCE BETWEEN STATION AND ROUTE
+        // ------------------------------------
+
+        function distanceFromSegment(
+            stationLng,
+            stationLat,
+            pointA,
+            pointB
+        ) {
+
+            const radians = Math.PI / 180;
+
+            const metersPerDegreeLat = 110540;
+
+            const metersPerDegreeLng =
+                111320 * Math.cos(stationLat * radians);
+
+            const ax =
+                (pointA[0] - stationLng) * metersPerDegreeLng;
+
+            const ay =
+                (pointA[1] - stationLat) * metersPerDegreeLat;
+
+            const bx =
+                (pointB[0] - stationLng) * metersPerDegreeLng;
+
+            const by =
+                (pointB[1] - stationLat) * metersPerDegreeLat;
+
+            const dx = bx - ax;
+            const dy = by - ay;
+
+            const lengthSquared = dx * dx + dy * dy;
+
+            let t = lengthSquared === 0
+                ? 0
+                : -(ax * dx + ay * dy) / lengthSquared;
+
+            t = Math.max(0, Math.min(1, t));
+
+            const closestX = ax + t * dx;
+            const closestY = ay + t * dy;
+
+            return Math.sqrt(
+                closestX * closestX +
+                closestY * closestY
+            );
+        }
+
+
+        // ------------------------------------
+        // COMPARE STATION WITH THE ROUTE
+        // ------------------------------------
+
+        function getDistanceFromRoute(station, routeCoordinates) {
+
+            const [lng, lat] =
+                station.location.coordinates.map(Number);
+
+            let minimumDistance = Infinity;
+            let closestSegmentIndex = 0;
+
+            for (
+                let i = 0;
+                i < routeCoordinates.length - 1;
+                i++
+            ) {
+
+                const distance = distanceFromSegment(
+                    lng,
+                    lat,
+                    routeCoordinates[i],
+                    routeCoordinates[i + 1]
+                );
+
+                if (distance < minimumDistance) {
+
+                    minimumDistance = distance;
+                    closestSegmentIndex = i;
+
+                }
+            }
+
+            return {
+                distance: minimumDistance,
+                segmentIndex: closestSegmentIndex
+            };
+        }
+
+
+        // ------------------------------------
+        // FIND STATIONS ALONG THE ROUTE
+        // ------------------------------------
+
+        async function findStationsOnRoute(allStations) {
+
+            const fromLocation =
+                localStorage.getItem("fromLocation");
+
+            const toLocation =
+                localStorage.getItem("toLocation");
+
+            if (!fromLocation || !toLocation) {
+                throw new Error(
+                    "Starting location or destination is missing."
+                );
+            }
+
+            // Get starting and destination coordinates.
+            const start =
+                await getCoordinates(fromLocation);
+
+            const destination =
+                await getCoordinates(toLocation);
+
+            // Get driving route.
+            const routeCoordinates =
+                await getRoute(start, destination);
+
+            // Compare all MongoDB stations with the route.
+            const matchingStations = allStations
+
+                .filter(station => {
+
+                    if (
+                        !station.location ||
+                        !validCoordinates(station.location.coordinates)
+                    ) {
+                        return false;
+                    }
+
+                    const result =
+                        getDistanceFromRoute(
+                            station,
+                            routeCoordinates
+                        );
+
+                    station.distanceFromRoute =
+                        result.distance;
+
+                    station.routeSegmentIndex =
+                        result.segmentIndex;
+
+                    return result.distance <= ROUTE_TOLERANCE;
+                })
+
+                // Sort stations according to route order.
+                .sort((a, b) => {
+
+                    if (
+                        a.routeSegmentIndex !==
+                        b.routeSegmentIndex
+                    ) {
+                        return (
+                            a.routeSegmentIndex -
+                            b.routeSegmentIndex
+                        );
+                    }
+
+                    return (
+                        a.distanceFromRoute -
+                        b.distanceFromRoute
+                    );
+                });
+
+            return matchingStations;
+        }
+
+
+        // ------------------------------------
+        // DISPLAY STATIONS
+        // ------------------------------------
+
+        function displayStations(stations) {
+
+            listContainer.innerHTML = "";
+
+            stationCount.textContent =
+                `${stations.length} Stations`;
+
+            if (stations.length === 0) {
+
+                showMessage(
+                    "No charging stations found along your selected route. Try another journey."
+                );
+
+                return;
+            }
+
+            stations.forEach(pump => {
+
+                const [lng, lat] =
+                    pump.location.coordinates.map(Number);
+
+                const available =
+                    Number(pump.availablePorts) > 0;
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "pump-card";
+
+                // Build card structure.
+                card.innerHTML = `
+                    <div class="station-top">
+
+                        <div class="station-icon">⚡</div>
+
+                        <span class="status"></span>
+
+                    </div>
+
+                    <h3></h3>
+
+                    <p class="station-location"></p>
+
+                    <p class="station-phone">
+                        📞 <a class="station-phone-link"></a>
+                    </p>
+
+                    <div class="station-details">
+
+                        <div class="detail">
+                            Charging Speed
+                            <strong class="speed"></strong>
+                        </div>
+
+                        <div class="detail">
+                            Available Ports
+                            <strong class="ports"></strong>
+                        </div>
+
+                    </div>
+
+                    <button class="book-station-btn" type="button">
+                        Book Now →
+                    </button>
+                `;
+
+                // Insert station details safely.
+                card.querySelector("h3").textContent =
+                    pump.name || "Station name unavailable";
+
+                card.querySelector(".station-location").textContent =
+                    "📍 " + (pump.address || "Address unavailable");
+
+                const status =
+                    card.querySelector(".status");
+
+                status.textContent =
+                    available ? "Available" : "No Ports Available";
+
+                if (!available) {
+                    status.classList.add("unavailable");
+                }
+
+                // Station mobile number.
+                const phoneLink =
+                    card.querySelector(".station-phone-link");
+
+                const phone =
+                    String(pump.MobileNo || "").trim();
+
+                if (phone && /^[+\d\s()-]+$/.test(phone)) {
+
+                    phoneLink.textContent = phone;
+                    phoneLink.href = "tel:" + phone;
+
+                } else {
+
+                    phoneLink.textContent = "Not available";
+                    phoneLink.removeAttribute("href");
+
+                }
+
+                card.querySelector(".speed").textContent =
+                    pump.chargingSpeed || "Not specified";
+
+                card.querySelector(".ports").textContent =
+                    pump.availablePorts ?? 0;
+
+                // Book Now button.
+                const bookButton =
+                    card.querySelector(".book-station-btn");
+
+                bookButton.disabled = !available;
+
+                if (!available) {
+                    bookButton.textContent = "Currently Unavailable";
+                }
+
+                bookButton.addEventListener("click", () => {
+
+                    const selectedStation = {
+
+                        stationId: pump._id,
+
+                        name: pump.name,
+
+                        address: pump.address,
+
+                        MobileNo: pump.MobileNo || "",
+
+                        chargingSpeed: pump.chargingSpeed,
+
+                        availablePorts: pump.availablePorts,
+
+                        lat: lat,
+
+                        lng: lng
+
+                    };
+
+                    console.log(
+                        "Selected Station:",
+                        selectedStation
+                    );
+
+                    // Save selected station.
+                    localStorage.setItem(
+                        "selectedStation",
+                        JSON.stringify(selectedStation)
+                    );
+
+                    // Continue to booking details page.
+                    window.location.href = "bookingPage.html";
+
+                });
+
+                listContainer.appendChild(card);
+
+            });
+        }
+
+
+        // ------------------------------------
+        // LOAD STATIONS FROM MONGODB
+        // ------------------------------------
+
+        async function loadStations() {
+
+            try {
+
+                showMessage(
+                    "Comparing your route with charging station locations..."
+                );
+
+                stationCount.textContent = "Loading...";
+
+                searchInput.value = "";
+
+                const response = await fetch(
+                    "https://voltway-smart-ev-charging-booking-fn8e.onrender.com/api/stations"
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Unable to fetch stations from backend."
+                    );
+                }
+
+                const allStations =
+                    await response.json();
+
+                if (!Array.isArray(allStations)) {
+                    throw new Error(
+                        "Invalid station data received from backend."
+                    );
+                }
+
+                console.log(
+                    "All stations from MongoDB:",
+                    allStations
+                );
+
+                pumps =
+                    await findStationsOnRoute(allStations);
+
+                console.log(
+                    "Stations found along route:",
+                    pumps
+                );
+
+                displayStations(pumps);
+
+            } catch (error) {
+
+                console.error(error);
+
+                stationCount.textContent = "0 Stations";
+
+                showMessage(error.message);
+
+            }
+        }
+
+
+        // ------------------------------------
+        // SEARCH STATIONS
+        // ------------------------------------
+
+        searchInput.addEventListener("input", function () {
+
+            const value =
+                this.value.toLowerCase().trim();
+
+            const filtered = pumps.filter(station => {
+
+                return (
+                    (station.name || "")
+                        .toLowerCase()
+                        .includes(value) ||
+
+                    (station.address || "")
+                        .toLowerCase()
+                        .includes(value)
+                );
+
+            });
+
+            displayStations(filtered);
+
+        });
+
+
+        // ------------------------------------
+        // SUBMIT JOURNEY FORM
+        // ------------------------------------
+
+        bookingForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const from =
+                document.getElementById("fromLocation")
+                    .value.trim();
+
+            const to =
+                document.getElementById("toLocation")
+                    .value.trim();
+
+            if (!from || !to) {
+                alert("Please enter both locations.");
+                return;
+            }
+
+            if (from.toLowerCase() === to.toLowerCase()) {
+                alert("Starting point and destination cannot be the same.");
+                return;
+            }
+
+            // Save journey locations.
+            localStorage.setItem("fromLocation", from);
+            localStorage.setItem("toLocation", to);
+
+            // Update journey summary.
+            document.getElementById("displayFrom").textContent =
+                from;
+
+            document.getElementById("displayTo").textContent =
+                to;
+
+            // Show station section on the same page.
+            stationSection.style.display = "block";
+
+            // Change button state.
+            findBtn.disabled = true;
+            findBtn.textContent = "Finding Stations...";
+
+            // Load stations.
+            await loadStations();
+
+            findBtn.disabled = false;
+            findBtn.textContent = "Find Charging Stations →";
+
+            // Scroll to stations.
+            stationSection.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+
+        // ------------------------------------
+        // CHANGE JOURNEY
+        // ------------------------------------
+
+        document.getElementById("changeJourneyBtn")
+            .addEventListener("click", function() {
+
+                // Return to journey form.
+                journeySection.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+                document.getElementById("fromLocation").focus();
+
+            });
+
+
+        // ------------------------------------
+        // RESTORE PREVIOUS JOURNEY
+        // ------------------------------------
+
+        document.getElementById("fromLocation").value =
+            localStorage.getItem("fromLocation") || "";
+
+        document.getElementById("toLocation").value =
+            localStorage.getItem("toLocation") || "";
+
+    </script>
+
+</body>
+</html>

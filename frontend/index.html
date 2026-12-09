@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 
+        - primary meta tags
+      -->
+  <title> Book Your Eco-Friendly Ride</title>
+  <meta name="title" content="VoltWay - Book Your Eco-Friendly Ride">
+  <meta name="description" content="This is a vahicle charging html template made by codewithsadee">
+
+  <!-- 
+        - favicon
+      -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+        - custom css link
+      -->
+  <!-- <link rel="stylesheet" href="./assets/css/style.css"> -->
+
+  <!-- 
+        - custom font link
+      -->
+  <link rel="stylesheet" href="./assets/font/font.css">
+
+  <!-- 
+        - preload images
+      -->
+  <link rel="preload" as="image" href="./assets/images/loading.svg">
+  <link rel="preload" as="image" href="./assets/images/loading-circle.svg">
+  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
+
+  <style>
+
+    
+
+:root {
+
+  /**
+   * colors
+   */
+
+  --rich-black-fogra-29: hsl(230, 14%, 9%);
+  --gray-x-11-gray: hsl(0, 0%, 73%);
+  --oxford-blue_a15: hsla(216, 65%, 10%, 0.15);
+  --yellow-green: hsl(86, 54%, 51%);
+  --smoky-black: hsl(0, 0%, 6%);
+  --black-coral: hsl(231, 6%, 40%);
+  --light-gray: hsl(0, 0%, 80%);
+  --cultured: hsl(240, 10%, 94%);
+  --white: hsl(0, 0%, 100%);
+  --white_a30: hsla(0, 0%, 100%, 0.3);
+  --black: hsl(0, 0%, 0%);
+
+  /**
+   * typography
+   */
+
+  --ff-quicksand: "Quicksand", sans-serif;
+  --ff-nunito_sans: "Nunito Sans", sans-serif;
+  
+  --fs-1: 5.5rem;
+  --fs-2: 3.6rem;
+  --fs-3: 3.2rem;
+  --fs-4: 2.6rem;
+  --fs-5: 2.4rem;
+  --fs-6: 2.2rem;
+  --fs-7: 2rem;
+  --fs-8: 1.8rem;
+  --fs-9: 1.5rem;
+  --fs-10: 1.4rem;
+  --fs-11: 1.3rem;
+  
+  --fw-500: 500;
+  --fw-600: 600;
+  --fw-700: 700;
+
+  /**
+   * spacing
+   */
+
+  --section-padding: 40px;
+
+  /**
+   * box shadow
+   */
+
+  --shadow: 0 15px 40px 0 hsla(224, 24%, 47%, 0.1);
+
+  /**
+   * border radius
+   */
+
+  --radius-circle: 50%;
+  --radius-60: 60px;
+  --radius-50: 50px;
+  --radius-30: 30px;
+  --radius-20: 20px;
+  --radius-15: 15px;
+  --radius-5: 5px;
+
+  /**
+   * transition
+   */
+
+  --transition-1: 0.25s ease;
+  --transition-2: 0.5s ease;
+  --cubic-out: cubic-bezier(0.33, 0.85, 0.4, 0.96);
+
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #RESET
+\*-----------------------------------*/
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+li { list-style: none; }
+
+a,
+img,
+span,
+button,
+ion-icon { display: block; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img { height: auto; }
+
+input,
+button {
+  background: wheat;
+  border: none;
+  font: inherit;
+}
+
+input { width: 100%; }
+
+button { cursor: pointer; }
+
+ion-icon { pointer-events: none; }
+
+address { font-style: normal; }
+
+html {
+  font-family: var(--ff-nunito_sans);
+  font-size: 10px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black-coral);
+  font-size: 1.6rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+:focus-visible { outline-offset: 4px; }
+
+::-webkit-scrollbar { width: 10px; }
+
+::-webkit-scrollbar-track { background-color: hsl(0, 0%, 98%); }
+
+::-webkit-scrollbar-thumb { background-color: hsl(0, 0%, 80%); }
+
+::-webkit-scrollbar-thumb:hover { background-color: hsl(0, 0%, 70%); }
+
+
+
+
+
+/*-----------------------------------*\
+  #REUSED STYLE
+\*-----------------------------------*/
+
+.container { padding-inline: 16px; }
+
+.section { padding-block: var(--section-padding); }
+
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 { font-family: var(--ff-quicksand); }
+
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  color: var(--smoky-black);
+  line-height: 1.3;
+}
+
+.h1 { font-size: var(--fs-2); }
+
+.h2 { font-size: var(--fs-3); }
+
+.h3 { font-size: var(--fs-4); }
+
+.h4 { font-size: var(--fs-5); }
+
+.h5 { font-size: var(--fs-6); }
+
+.h6 { font-size: var(--fs-7); }
+
+
+
+
+
+.btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 34px;
+    min-width: 180px;
+
+    background: linear-gradient(135deg, #75b82a, #238b45);
+    color: #ffffff !important;
+
+    font-family: var(--ff-quicksand);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+
+    border: none;
+    border-radius: 50px;
+
+    box-shadow: 0 5px 15px rgba(35, 139, 69, 0.3);
+    cursor: pointer;
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.btn-primary ion-icon {
+    font-size: 21px;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #238b45, #145c2c);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(35, 139, 69, 0.4);
+}
+
+.btn-primary:hover ion-icon {
+    transform: translateX(5px);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+.btn-primary:focus-visible {
+    outline: 3px solid #a8dc70;
+    outline-offset: 4px;
+}
+
+.w-100 { width: 100%; }
+
+.has-before,
+.has-after {
+  position: relative;
+  z-index: 1;
+}
+
+.has-before::before,
+.has-after::after {
+  content: "";
+  position: absolute;
+}
+
+.section-subtitle {
+  color: var(--smoky-black);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-700);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-inline-start: 20px;
+}
+
+.section-subtitle::before {
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%);
+  background-color: var(--yellow-green);
+  border-radius: var(--radius-circle);
+}
+
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-2);
+}
+
+.img-holder {
+  aspect-ratio: var(--width) / var(--height);
+  background-color: var(--light-gray);
+  overflow: hidden;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1s ease;
+}
+
+[data-reveal="left"] { transform: translateX(-30px); }
+
+[data-reveal="right"] { transform: translateX(30px); }
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translate(0);
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #PRELOADER
+\*-----------------------------------*/
+
+.preload-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--white);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  transition: var(--transition-1);
+}
+
+.preload-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotate360 0.5s linear infinite;
+}
+
+@keyframes rotate360 {
+  0% { transform: translate(-50%, -50%) rotate(0); }
+  100% { transform: translate(-50%, -50%) rotate(1turn); }
+}
+
+.preload-box.loaded {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.preload-box.loaded .preload-circle { animation-iteration-count: 1; }
+
+
+
+
+
+/*-----------------------------------*\
+  #HEADER
+\*-----------------------------------*/
+
+.header-action { display: none; }
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--yellow-green);
+  padding-block: 25px;
+  z-index: 4;
+}
+
+.header.active {
+  position: fixed;
+  animation: slideIn 0.5s ease forwards;
+}
+
+@keyframes slideIn {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(0); }
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-toggle-btn { font-size: 3rem; }
+
+.nav-toggle-btn.active .open,
+.nav-toggle-btn .close { display: none; }
+
+.nav-toggle-btn.open,
+.nav-toggle-btn.active  .close { display: block; }
+
+.navbar {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--white);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: 0.25s var(--cubic-out);
+}
+
+.navbar.active {
+  visibility: visible;
+  height: 224px;
+  transition-duration: 0.5s;
+}
+
+.navbar-item { border-block-end: 1px solid var(--oxford-blue_a15); }
+
+.navbar-link {
+  color: var(--black);
+  font-family: var(--ff-quicksand);
+  font-size: var(--fs-10);
+  font-weight: var(--fw-700);
+  text-transform: uppercase;
+  padding: 10px 15px;
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #HERO
+\*-----------------------------------*/
+
+.hero-list { display: none; }
+
+.hero {
+  position: relative;
+  background-color: var(--yellow-green);
+  padding-block: calc(var(--section-padding) + 60px) 0;
+  margin-block-end: var(--section-padding);
+}
+
+.hero .container {
+  display: grid;
+  gap: 50px;
+}
+
+.hero-title {
+  color: var(--white);
+  text-align: center;
+  line-height: 1.4;
+  margin-block-end: 30px;
+}
+
+.hero-title .span {
+  display: inline;
+  color: var(--smoky-black);
+}
+
+.hero .btn { margin-inline: auto; }
+
+.hero .btn:is(:hover, :focus-visible) {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.hero-banner { margin-block-end: -15%; }
+
+
+
+
+
+/*-----------------------------------*\
+  #ABOUT
+\*-----------------------------------*/
+
+.about .container {
+  display: grid;
+  gap: 40px;
+}
+
+.about-banner .img-1 { border-top-left-radius: var(--radius-50); }
+
+.about-banner .img-2 { border-bottom-right-radius: var(--radius-50); }
+
+.about .section-title { margin-block: 10px 25px; }
+
+.about-wrapper {
+  margin-block: 35px 25px;
+  display: grid;
+  gap: 20px;
+}
+
+.about-card .title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 5px;
+}
+
+.about-card .title-wrapper ion-icon {
+  color: var(--yellow-green);
+  font-size: 4rem;
+  --ionicon-stroke-width: 20px;
+}
+
+.about-card .card-title {
+  color: var(--smoky-black);
+  font-family: var(--ff-quicksand);
+  font-size: var(--fs-8);
+}
+
+.about-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 10px;
+}
+
+.about-item ion-icon {
+  flex-shrink: 0;
+  color: var(--yellow-green);
+  font-size: 2rem;
+}
+
+.about-item .span {
+  color: var(--smoky-black);
+  font-size: var(--fs-9);
+  font-weight: var(--fw-700);
+}
+
+.about .btn { margin-block-start: 40px; }
+
+
+
+
+
+/*-----------------------------------*\
+  #STATS
+\*-----------------------------------*/
+
+.stats { padding-block: 0; }
+
+.stats :is(.container, .stats-list)  { display: grid; }
+
+.stats .container { gap: 40px; }
+
+.stats-list { gap: 30px; }
+
+.stats-card {
+  text-align: center;
+  padding-inline: 50px;
+}
+
+.stats-card .card-title {
+  color: var(--smoky-black);
+  font-size: var(--fs-1);
+}
+
+.stats-card .card-text {
+  font-size: var(--fs-9);
+  font-weight: var(--fw-600);
+}
+
+.stats-banner {
+  position: relative;
+  height: 380px;
+  border-radius: var(--radius-60) 0;
+  overflow: hidden;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--white);
+  background-color: var(--yellow-green);
+  font-size: 30px;
+  padding: 20px;
+  border-radius: var(--radius-circle);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 var(--yellow-green); }
+  100% { box-shadow: 0 0 0 20px transparent; }
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #SERVICE
+\*-----------------------------------*/
+
+.service .section-subtitle {
+  max-width: max-content;
+  margin-inline: auto;
+}
+
+.service .section-title {
+  text-align: center;
+  margin-block-end: 60px;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.service-item .card-icon {
+  background-color: var(--yellow-green);
+  min-width: 75px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-20) ;
+  transition: var(--transition-1);
+
+  
+
+}
+
+.service-item:hover .card-icon {
+  border-radius: 0;
+  border-top-right-radius: var(--radius-20);
+  background-color: var(--smoky-black);
+  
+}
+
+.service-list:first-child .service-item {
+  flex-direction: row-reverse;
+  margin-block-end: 60px;
+  
+}
+
+.service-banner { background-color: unset; }
+
+.service-item .card-title { margin-block-end: 5px; }
+
+.service-item ion-icon {
+  color: var(--white);
+  font-size: 4.5rem;
+  --ionicon-stroke-width: 20px;
+}
+
+.service-list:last-child .service-item { margin-block-start: 40px; }
+
+
+
+
+
+/*-----------------------------------*\
+  #CTA
+\*-----------------------------------*/
+
+.cta .container {
+  display: grid;
+  gap: 30px;
+}
+
+.cta-card {
+  background-color: var(--yellow-green);
+  padding: 50px 30px 40px;
+  color: var(--white);
+  border-radius: var(--radius-50) 0;
+}
+
+.cta-card .card-title {
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.cta-card .card-text { margin-block: 10px 30px; }
+
+.cta-card .btn:is(:hover, :focus-visible) {
+  background-color: var(--white);
+  color: var(--smoky-black);
+}
+
+.cta-banner {
+  height: 260px;
+  border-radius: 0 var(--radius-50);
+  overflow: hidden;
+  background-color: var(--light-gray);
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #BLOG
+\*-----------------------------------*/
+
+.blog { padding-block-end: 60px; }
+
+.blog .title-wrapper {
+  display: grid;
+  gap: 50px;
+  margin-block-end: 50px;
+}
+
+.blog .section-title { margin-block: 10px; }
+
+.blog-list {
+  display: grid;
+  gap: 30px;
+}
+
+.blog-card .card-banner { border-top-left-radius: var(--radius-30); }
+
+.blog-card:is(:hover, :focus-within) .img-cover { transform: scale(1.2); }
+
+.blog-card .card-content {
+  position: relative;
+  margin-inline-start: 30px;
+  margin-block-start: -40px;
+  background-color: var(--white);
+  padding: 30px 35px;
+  box-shadow: var(--shadow);
+  border-bottom-right-radius: var(--radius-30);
+}
+
+.blog-card .publish-date {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  background-color: var(--yellow-green);
+  color: var(--white);
+  padding: 6px 25px;
+  font-size: var(--fs-11);
+  font-weight: var(--fw-600);
+  text-transform: uppercase;
+  border-top-left-radius: var(--radius-15);
+}
+
+.blog-card .card-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+
+.blog-card .card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.blog-card .card-meta-item ion-icon {
+  color: var(--yellow-green);
+  --ionicon-stroke-width: 50px;
+}
+
+.blog-card .card-meta-item .span { font-size: var(--fs-10); }
+
+.blog-card .card-title {
+  margin-block-start: 10px;
+  transition: var(--transition-1);
+}
+
+.blog-card .card-title:is(:hover, :focus-visible) { color: var(--yellow-green); }
+
+
+
+
+
+/*-----------------------------------*\
+  #CONTACT
+\*-----------------------------------*/
+
+.contact {
+  padding-block: 40px 120px;
+  border-block-start: 1px solid var(--cultured);
+}
+
+.contact-list {
+  display: grid;
+  gap: 25px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.contact-card ion-icon {
+  font-size: 4.5rem;
+  color: var(--yellow-green);
+  --ionicon-stroke-width: 20px;
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #FOOTER
+\*-----------------------------------*/
+
+.footer { background-color: var(--smoky-black); }
+
+.footer-top {
+  display: grid;
+  gap: 30px;
+}
+
+.newsletter-card {
+  background-color: var(--yellow-green);
+  padding: 30px;
+  border-radius: 0 var(--radius-50) 0 0;
+  margin-block-start: -130px;
+}
+
+.newsletter-card ion-icon {
+  font-size: 6rem;
+  color: var(--white);
+  --ionicon-stroke-width: 30px;
+}
+
+.newsletter-card .card-title {
+  color: var(--white);
+  line-height: 1.2;
+  margin-block: 10px 26px;
+}
+
+.newsletter-form .label { color: var(--white); }
+
+.email-field {
+  background-color: var(--white);
+  font-size: var(--fs-10);
+  padding: 14px;
+  border-radius: var(--radius-5);
+  margin-block: 8px 20px;
+  outline: none;
+}
+
+.footer .btn:is(:hover, :focus-visible) {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.footer .h6 {
+  color: var(--white);
+  margin-block-end: 20px;
+  padding-block-end: 20px;
+}
+
+.footer .h6::after {
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 4px;
+  background-color: var(--yellow-green);
+}
+
+.footer-text,
+.footer-link { color: var(--gray-x-11-gray); }
+
+.footer .btn-outline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--yellow-green);
+  padding-block-start: 25px;
+  transition: var(--transition-1);
+}
+
+.footer .btn-outline:is(:hover, :focus-visible) { color: var(--white); }
+
+.footer-link {
+  font-size: var(--fs-9);
+  padding-block: 3px;
+  font-weight: var(--fw-600);
+  transition: var(--transition-1);
+}
+
+.footer-link:is(:hover, :focus-visible) { color: var(--yellow-green); }
+
+.contact-link {
+  font-size: var(--fs-5);
+  color: var(--yellow-green);
+  font-weight: var(--fw-700);
+  margin-block-start: 20px;
+}
+
+.footer-bottom {
+  background-color: var(--black);
+  padding: 45px 60px;
+  font-size: var(--fs-9);
+  color: var(--gray-x-11-gray);
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+}
+
+.footer-bottom-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block-end: 10px;
+  gap: 5px 15px;
+}
+
+.copyright { text-align: center; }
+
+.social-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-link {
+  color: var(--white);
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--white_a30);
+  display: grid;
+  place-items: center;
+  transition: var(--transition-1);
+}
+
+.social-link:is(:hover, :focus-visible) {
+  background-color: var(--yellow-green);
+  border-color: var(--yellow-green);
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #BACK TO TOP
+\*-----------------------------------*/
+
+.back-top-btn {
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  background-color: var(--yellow-green);
+  color: var(--white);
+  font-size: 2rem;
+  padding: 10px;
+  border-radius: var(--radius-circle);
+  border: 3px solid var(--white);
+  opacity: 0;
+  transition: var(--transition-1);
+}
+
+.back-top-btn.active {
+  opacity: 1;
+  transform: translateY(-10px);
+}
+
+
+
+
+
+/*-----------------------------------*\
+  #MEDIA QUERIES
+\*-----------------------------------*/
+
+/**
+ * responsive for large than 575px screen
+ */
+
+@media (min-width: 575px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-2: 4.2rem;
+
+  }
+
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .btn-secondary { padding-inline: 70px; }
+
+
+
+  /**
+   * HERO
+   */
+
+  .hero .container {
+    grid-template-columns: 0.8fr 1fr;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  .hero-content { margin-block: 50px; }
+
+  .hero-title {
+    text-align: left;
+    line-height: 1;
+  }
+
+  .hero .btn { margin-inline: 0; }
+
+  .hero-banner { margin-inline-end: -50%; }
+
+
+
+  /**
+   * ABOUT
+   */
+
+  .about-banner .w-100 { max-width: max-content; }
+
+  .about-banner .img-2 { margin-inline-start: auto; }
+
+}
+
+
+
+
+
+/**
+ * responsive for large than 768px screen
+ */
+
+@media (min-width: 768px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-3: 3.6rem;
+
+    /**
+     * spacing
+     */
+
+    --section-padding: 60px;
+
+  }
+
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container {
+    max-width: 850px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+
+
+  /**
+   * HERO
+   */
+  
+  .hero { padding-block-start: calc(var(--section-padding) + 110px); }
+
+  .hero-title { margin-block-end: 15px; }
+
+  .hero-list {
+    display: flex;
+    gap: 20px;
+    margin-block-end: 30px;
+  }
+
+  .hero-card ion-icon {
+    color: var(--white);
+    font-size: 4rem;
+    --ionicon-stroke-width: 20px;
+  }
+
+  .hero-card :is(.card-subtitle, .card-title) {
+    color: var(--smoky-black);
+    font-weight: var(--fw-600);
+  }
+
+  .hero-card .card-subtitle { font-size: var(--fs-11); }
+
+  .hero-banner {
+    position: absolute;
+    bottom: 40px;
+    right: 25%;
+    width: 90%;
+  }
+
+
+
+  /**
+   * ABOUT
+   */
+
+  .about { padding-block-start: calc(var(--section-padding) + 80px); }
+
+  .about .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+
+  .about-banner .img-2 { margin-inline-start: 0; }
+
+
+
+  /**
+   * STATS
+   */
+
+  .stats-list { grid-template-columns: repeat(3, 1fr); }
+
+
+
+  /**
+   * SERVICE
+   */
+
+  .service .wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .service-banner { display: none; }
+
+  .service-list:first-child .service-item:last-child { margin-block-end: 0; }
+
+  .service-list:last-child .service-item:first-child { margin-block-start: 0; }
+
+
+
+  /**
+   * CTA
+   */
+
+  .cta .container { grid-template-columns: 1fr 0.5fr; }
+
+  .cta-card .h1 { --fs-2: 3.6rem; }
+
+  .cta-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .cta-card .card-text { margin-block-end: 0; }
+
+  .cta-card .btn { flex-shrink: 0; }
+
+  .cta-banner { height: 100%; }
+
+
+
+  /**
+   * BLOG & CONTACT
+   */
+
+  .blog .title-wrapper {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: self-end;
+  }
+
+  .blog-list,
+  .contact-list { grid-template-columns: repeat(3, 1fr); }
+
+
+
+  /**
+   * FOOTER
+   */
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px 40px;
+  }
+
+  .footer-bottom { grid-template-columns: 1fr 0.4fr 1fr; }
+
+  .footer-bottom-list { justify-content: flex-start; }
+
+  .copyright { text-align: left; }
+
+  .social-list { justify-content: flex-end; }
+
+}
+
+
+
+
+
+/**
+ * responsive for large than 992px screen
+ */
+
+@media (min-width: 992px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-2: 5.4rem;
+    --fs-3: 3.6rem;
+
+    /**
+     * spacing
+     */
+
+    --section-padding: 100px;
+
+  }
+
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container { max-width: 1050px; }
+
+
+
+  /**
+   * HERO
+   */
+
+  .hero { padding-block-start: calc(var(--section-padding) + 40px); }
+
+  .hero .container { grid-template-columns: 0.9fr 1fr; }
+
+  .hero-content { margin-block: 100px; }
+
+  .hero-title { line-height: 1.2; }
+
+  .hero-list { gap: 40px; }
+
+  .hero-card ion-icon { font-size: 4.5rem; }
+
+  .hero .card-title { font-size: 1.8rem; }
+
+  .hero-banner { right: 20%; }
+
+
+
+  /**
+   * ABOUT
+   */
+
+  .about { padding-block-start: calc(var(--section-padding) + 20px); }
+
+  .about-banner .img-2 { margin-inline-start: auto; }
+
+
+
+  /**
+   * STATS
+   */
+
+  .stats-banner { height: 500px; }
+
+
+
+  /**
+   * SERVICE
+   */
+
+  .service .section-title {
+    max-width: 23ch;
+    margin-inline: auto;
+  }
+
+  .service .wrapper { gap: 50px; }
+
+
+
+  /**
+   * CONTACT
+   */
+
+  .contact-list {
+    max-width: 70%;
+    margin-inline-start: auto;
+  }
+
+  .contact { padding-block-end: 40px; }
+
+
+
+  /**
+   * FOOTER
+   */
+
+  .footer-top {
+    grid-template-columns: 1fr 0.8fr 0.4fr 0.9fr;
+    align-items: flex-start;
+  }
+
+  .newsletter-card {
+    margin-block-start: -190px;
+    padding-block: 50px;
+  }
+
+}
+
+
+
+
+
+/**
+ * responsive for large than 1200px screen
+ */
+
+@media (min-width: 1200px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-2: 6rem;
+    --fs-3: 4rem;
+
+  }
+
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container { max-width: 1200px; }
+
+
+
+  /**
+   * HEADER
+   */
+
+  .header .container {
+    max-width: unset;
+    padding-inline: 35px;
+  }
+
+  .nav-toggle-btn { display: none; }
+
+  .navbar {
+    all: unset;
+    display: block;
+  }
+
+  .navbar-item { border-block-end: none; }
+
+  .navbar-list { display: flex; }
+
+  .navbar-link {
+    color: var(--white);
+    transition: var(--transition-1);
+  }
+
+  .navbar-link:is(:hover, :focus-visible) { color: var(--smoky-black); }
+
+  .header-action {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .header .contact-number {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--smoky-black);
+    font-weight: var(--fw-600);
+    transition: var(--transition-1);
+  }
+
+  .header .contact-number:is(:hover, :focus-visible) { color: var(--white); }
+
+  .header .contact-number ion-icon {
+    font-size: 2.6rem;
+    --ionicon-stroke-width: 20px;
+  }
+
+  .header .contact-number .span { font-size: 1.7rem; }
+
+  .header .btn-primary:is(:hover, :focus-visible) {
+    background-color: var(--white);
+    color: var(--rich-black-fogra-29);
+  }
+
+
+
+  /**
+   * HERO
+   */
+
+  .hero { padding-block-start: calc(var(--section-padding) + 80px); }
+
+  .hero-title { margin-block-end: 25px; }
+
+  .hero-list { margin-block-end: 40px; }
+
+  .hero-banner {
+    right: 28%;
+    width: 1100px;
+  }
+
+
+
+  /**
+   * ABOUT
+   */
+
+  .about-banner .img-2 { margin-block-start: -140px; }
+
+  .about-wrapper { grid-template-columns: 1fr 1fr; }
+
+
+
+  /**
+   * SERVICE
+   */
+
+  .service .wrapper {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+  }
+
+  .service-list:first-child .service-item {
+    flex-direction: row;
+    text-align: right;
+  }
+
+  .service-banner {
+    display: block;
+    transform: scale(2.2);
+    z-index: -1;
+  }
+
+  .service .section-title { margin-block-end: 130px; }
+
+}
+
+
+
+
+
+/**
+ * responsive for large than 1600px screen
+ */
+
+@media (min-width: 1600px) {
+
+  /**
+   * HEADER
+   */
+
+  .header .contact-number .span { font-size: 2rem; }
+
+  .header .contact-number ion-icon { font-size: 3rem; }
+
+
+
+  /**
+   * HERO
+   */
+
+  .hero-card ion-icon { font-size: 5rem; }
+
+  .hero .card-title { font-size: 2rem; }
+
+  .hero-card .card-subtitle {
+    --fs-11: 1.4rem;
+    font-weight: var(--fw-700);
+  }
+
+  .hero-banner { right: 35%; }
+
+}
+
+
+/* .name_1 
+
+{
+ 
+justify-content: flex;
+  border: 2px solid red;
+} */
+
+/* feedback */
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback-form .label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: white;
+}
+
+.feedback-field {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.feedback-form .btn {
+  align-self: flex-start;
+}
+
+  </style>
+
+</head>
+
+<body id="top">
+
+  <!-- 
+        - #PRELOADER
+      -->
+
+  <div class=" preload-box" data-preloader>
+    <img src="./assets/images/loading.svg" width="45" height="45" alt="loading">
+
+    <img src="./assets/images/loading-circle.svg" width="75" height="75" alt="loading" class="preload-circle">
+  </div>
+
+
+
+
+
+  <!-- 
+        - #HEADER
+      -->
+
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <img src="./assets/images/VoltWay-Logo.png" width="200" height="50" alt="VoltWay home">
+      </a>
+
+      <nav class="navbar" data-navbar>
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="#" class="navbar-link">Home</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#aboutus" class="navbar-link">About Us</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#services" class="navbar-link">Services</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#contact" class="navbar-link">Contact Us</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="mybooking.html" class="navbar-link">My Bookings</a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <div class="header-action">
+
+        <a href="tel:+12312345678901" class="contact-number">
+          <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+
+          <span class="span">+(91) 8299890048</span>
+        </a>
+
+        <a href="#" class="btn btn-primary">
+          <span class="span">Get a quote</span>
+
+          <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+        </a>
+
+      </div>
+
+      <button class="nav-toggle-btn" aria-label="toggle menu" data-nav-toggler>
+        <ion-icon name="menu-outline" aria-hidden="true" class="open"></ion-icon>
+        <ion-icon name="close-outline" aria-hidden="true" class="close"></ion-icon>
+      </button>
+
+    </div>
+  </header>
+
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+            - #HERO
+          -->
+
+      <section class="section hero" aria-label="home">
+        <div class="container">
+
+          <div class="hero-content" data-reveal="left">
+
+            <h1 class="h1 hero-title">
+              Book Your <span class="span">EV Charging Station</span>.
+            </h1>
+            <a href="Sign.html" class="btn btn-primary">
+            <span>Book Now</span>
+            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+            </a>
+          </div>
+
+          <figure class="hero-banner" data-reveal="right">
+            <img src="./assets/images/hero-banner.png" width="1106px" height="706px" alt="Bike" class="w-100">
+          </figure>
+
+        </div>
+      </section>
+
+      <!-- 
+              About Us
+          -->
+
+      <section class="section about" aria-labelledby="about-label" id="aboutus">
+        <div class="container flex-container">
+
+          <!-- Left: Image -->
+          <figure class="about-banner" data-reveal="left">
+            <img
+              src="https://img.freepik.com/free-vector/electric-vehicle-charger-location-pins_78370-1720.jpg?ga=GA1.1.1835650839.1748690072&semt=ais_hybrid&w=740"
+              width="382" height="382" loading="lazy" alt="about banner" class="w-100 img-1">
+          </figure>
+
+          <!-- Right: Text content -->
+          <div class="about-content" data-reveal="right">
+            <div class="name_1">
+              <p class="section-subtitle has-before" id="about-label">About Us!</p>
+              <h2 class="h2 section-title">
+                Building The Largest Network Of EV Chargers In India
+              </h2>
+              <p class="section-text">
+                Our EV charging station platform helps drivers quickly locate nearby charging points with ease.
+                Integrated with an interactive map, users can view real-time station availability and get instant
+                driving directions from their current location. Whether you're in the city or on the highway, our map
+                ensures you reach the nearest charger efficiently
+              </p>
+              <div class="about-wrapper">
+                <div class="about-card">
+                  <div class="title-wrapper">
+                    <ion-icon name="bonfire-outline" aria-hidden="true"></ion-icon>
+                    <h3 class="card-title">Zero contact travel</h3>
+                  </div>
+                  <p class="card-text"> 
+                    We love our customers and we love the way they come.
+                  </p>
+                  <a href="#" class="btn btn-primary">
+                    <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+
+
+      <!-- 
+            - what we do
+          -->
+
+      <section class="section about" aria-labelledby="about-label" id="services">
+        <div class="container">
+
+          <figure class="about-banner" data-reveal="left">
+            <img src="./assets/images/about-banner-1.jpg" width="380" height="382" loading="lazy" alt="about banner"
+              class="w-100 img-1">
+
+            <img
+              src="https://image.freepik.com/free-vector/electric-scooter-charging-charge-station-electric-vehicle-concept-illustration_148087-249.jpg"
+              style=width:380px;height:382px;margin-left:120px loading="lazy" class="w-100 img-1">
+          </figure>
+
+          <div class="about-content" data-reveal="right">
+
+            <p class="section-subtitle has-before" id="about-label">What We Do!</p>
+
+            <h2 class="h2 section-title">
+              Our mission is to put an electric vehicle charge
+            </h2>
+
+            <p class="section-text">
+              A web application for EV charging stations provides a convenient digital platform for electric vehicle
+              users to locate, book, and manage charging services. It connects EV owners with nearby charging points and
+              helps streamline the charging process.
+            </p>
+
+            <div class="about-wrapper">
+
+              <div class="about-card">
+
+                <div class="title-wrapper">
+                  <ion-icon name="bonfire-outline" aria-hidden="true"></ion-icon>
+
+                  <h3 class="card-title">Zero contact travel</h3>
+                </div>
+
+                <p class="card-text">
+                  We love our customers and we love the way they come.
+                </p>
+
+                <a href="#" class="btn btn-primary">
+                  <span class="span">Read More</span>
+
+                  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                </a>
+
+              </div>
+
+            </div>
+      </section>
+
+      <section class="section service" aria-labelledby="service-label">
+        <div class="container">
+          <p class="section-subtitle has-before" id="service-label" data-reveal>What We Do!</p>
+
+          <h2 class="h2 section-title" data-reveal>
+            What Advantages Will You Get Using platform
+          </h2>
+
+          <div class="wrapper">
+
+            <ul class="service-list" data-reveal="left">
+
+              <li class="service-item">
+                <div>
+                  <h3 class="h5 card-title">Recoverable Energy</h3>
+
+                  <p class="card-text">
+                    Charge Your Electric Vehicle At Home Using One Of Our Smart.
+                  </p>
+                </div>
+
+                <div class="card-icon">
+                  <ion-icon name="car-outline" aria-hidden="true"></ion-icon>
+                </div>
+              </li>
+
+              <li class="service-item">
+                <div>
+                  <h3 class="h5 card-title">Quick Installation</h3>
+
+                  <p class="card-text">
+                    Charge Your Electric Vehicle At Home Using One Of Our Smart.
+                  </p>
+                </div>
+
+                <div class="card-icon">
+                  <ion-icon name="compass-outline" aria-hidden="true"></ion-icon>
+                </div>
+              </li>
+
+              <li class="service-item">
+                <div>
+                  <h3 class="h5 card-title">Zero Contact Travel</h3>
+
+                  <p class="card-text">
+                    Charge Your Electric Vehicle At Home Using One Of Our Smart.
+                  </p>
+                </div>
+
+                <div class="card-icon">
+                  <ion-icon name="bonfire-outline" aria-hidden="true"></ion-icon>
+                </div>
+              </li>
+
+            </ul>
+
+            <figure class="service-banner img-holder" style="--width: 805; --height: 510;">
+              <!-- <img src="https://www.team-bhp.com/forum/attachments/motorbikes/1876776d1558082562-ather-energy-launches-e-scooters-chennai-ather-grid-3.jpg" width="400" height="350" loading="lazy" alt="service banner" -->
+
+
+              <img
+                src="https://img.freepik.com/premium-vector/battery-rangeelectric-vehicle-max-travel-distancemodern-ev-route_183665-1407.jpg?ga=GA1.1.1835650839.1748690072&semt=ais_hybrid&w=740"
+                style=max-width:100%; height:auto>
+
+              class="img-cover">
+            </figure>
+
+            <ul class="service-list" data-reveal="right">
+
+              <li class="service-item">
+                <div class="card-icon">
+                  <ion-icon name="car-outline" aria-hidden="true"></ion-icon>
+                </div>
+
+                <div>
+                  <h3 class="h5 card-title">Recoverable Energy</h3>
+
+                  <p class="card-text">
+                    Charge Your Electric Vehicle At Home Using One Of Our Smart.
+                  </p>
+                </div>
+              </li>
+
+              <li class="service-item">
+                <div class="card-icon">
+                  <ion-icon name="compass-outline" aria-hidden="true"></ion-icon>
+                </div>
+
+                <div>
+                  <h3 class="h5 card-title">Quick Installation</h3>
+
+                  <p class="card-text">
+                    Charge Your Electric Vehicle At Home Using One Of Our Smart.
+                  </p>
+                </div>
+              </li>
+
+              <li class="service-item">
+                <div class="card-icon">
+                  <ion-icon name="bonfire-outline" aria-hidden="true"></ion-icon>
+                </div>
+
+                <div>
+                  <h3 class="h5 card-title">Zero Contact Travel</h3>
+
+                  <p class="card-text">
+                    Charge Your Electric Vehicle At Home Using One Of Our Smart.
+                  </p>
+                </div>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section blog" aria-labelledby="blog-label">
+        <div class="container">
+
+          <div class="title-wrapper" data-reveal>
+
+            <div>
+              <p class="section-subtitle has-before" id="blog-label">Fresh News</p>
+
+              <h2 class="h2 section-title">Our recent article for the Ev Charging Station</h2>
+            </div>
+
+            <a href="#" class="btn btn-secondary">
+              <span class="span">View More Blog</span>
+
+              <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+            </a>
+
+          </div>
+
+          <ul class="blog-list" data-reveal>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 770; --height: 550;">
+                  <img src="./assets/images/blog-1.jpg" width="770" height="550" loading="lazy"
+                    alt="Energy Star Certified Electric Vehicle Chargers" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <!-- <time class="publish-date" datetime="2022-06-03">03 Jun 2022</time> -->
+
+                  <ul class="card-meta-list">
+
+                    <li class="card-meta-item">
+                      <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+
+                      <span class="span">Admin</span>
+                    </li>
+
+                    <li class="card-meta-item">
+                      <ion-icon name="chatbubble-outline" aria-hidden="true"></ion-icon>
+
+                      <span class="span">2 Comments</span>
+                    </li>
+
+                  </ul>
+
+                  <h3 class="h5">
+                    <a href="#" class="card-title">
+                      Energy Star Certified Electric Vehicle Chargers
+                    </a>
+                  </h3>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 770; --height: 550;">
+                  <img src="./assets/images/blog-2.jpg" width="770" height="550" loading="lazy"
+                    alt="Charging Solution For Electric Car & Hybrid Car" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <!-- <time class="publish-date" datetime="2022-06-03">03 Jun 2022</time> -->
+
+                  <ul class="card-meta-list">
+
+                    <li class="card-meta-item">
+                      <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+
+                      <span class="span">Admin</span>
+                    </li>
+
+                    <li class="card-meta-item">
+                      <ion-icon name="chatbubble-outline" aria-hidden="true"></ion-icon>
+
+                      <span class="span">2 Comments</span>
+                    </li>
+
+                  </ul>
+
+                  <h3 class="h5">
+                    <a href="#" class="card-title">
+                      Charging Solution For Electric Car & Hybrid Car
+                    </a>
+                  </h3>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 770; --height: 550;">
+                  <img src="./assets/images/blog-3.jpg" width="770" height="550" loading="lazy"
+                    alt="Home Charging Station For A Electric Vehicless" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <!-- <time class="publish-date" datetime="2022-06-03">03 Jun 2022</time> -->
+
+                  <ul class="card-meta-list">
+
+                    <li class="card-meta-item">
+                      <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+
+                      <span class="span">Admin</span>
+                    </li>
+
+                    <li class="card-meta-item">
+                      <ion-icon name="chatbubble-outline" aria-hidden="true"></ion-icon>
+
+                      <span class="span">2 Comments</span>
+                    </li>
+
+                  </ul>
+
+                  <h3 class="h5">
+                    <a href="#" class="card-title">
+                      Home Charging Station For A Electric Vehicless
+                    </a>
+                  </h3>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+            - #CONTACT
+          -->
+
+      <section class="contact" aria-label="contact" data-reveal="right">
+        <div class="container">
+
+          <ul class="contact-list">
+
+          </ul>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+
+
+
+  <!-- 
+        - #FOOTER
+      -->
+
+  <footer class="footer" id="contact">
+    <div class="container">
+
+      <div class="footer-top section" data-reveal>
+
+        <div class="newsletter-card">
+
+          <div class="card-icon">
+            <ion-icon name="mail-unread-outline" aria-hidden="true"></ion-icon>
+          </div>
+
+          <h3 class="h3 card-title">VoltWay</h3>
+<!-- 
+          <form action="#" class="newsletter-form">
+
+            <label for="email" class="label">Email address</label>
+
+            <input type="emal" name="email" id="email" placeholder="Email address" required class="email-field">
+
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+
+          </form> -->
+          <!-- Existing Newsletter Form -->
+<!-- <form action="#" class="newsletter-form">
+  <label for="email" class="label">Email address</label>
+  <input type="email" name="email" id="email" placeholder="Email address" required class="email-field">
+</form> -->
+
+<!-- ✅ New Feedback Form -->
+<form action="/api/feedback" method="POST" class="feedback-form" style="margin-top: 20px;">
+  <label for="feedbackEmail" class="label">Your Email</label>
+  <input type="email" id="feedbackEmail" name="email" placeholder="Email address" required class="email-field">
+
+  <label for="feedbackMessage" class="label" style="margin-top: 10px;">Your Feedback</label>
+  <textarea id="feedbackMessage" name="message" rows="4" placeholder="Write your feedback here..." required class="feedback-field"></textarea>
+
+  <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Send Feedback</button>
+</form>
+
+
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="h6 has-after">VoltWay WP Theme</p>
+
+          <p class="footer-text">
+            "A leading web application for locating EV charging stations for electric cars and bikes across India.
+            Since its foundation, the company has doubled its turnover year on year, alongside steady growth in its
+            skilled workforce."
+
+
+          </p>
+
+          <a href="#" class="btn-outline">
+            <span class="span">Get a quote</span>
+
+            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+          </a>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="h6 has-after">Company Info</p>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">About Us</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">Our Projects</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">Meet Our Team</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">News & Media</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">Contact Us</a>
+          </li>
+
+          <li>
+            <a href="#" class="footer-link">Careers</a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="h6 has-after">Quick Contact</p>
+          </li>
+
+          <li>
+            <address class="footer-text">
+              India Madhya Pradesh
+            </address>
+          </li>
+
+          <li>
+            <p class="footer-text">
+              If you have any questions or need help, feel free to contact with our team.
+            </p>
+          </li>
+
+          <li>
+            <a href="tel:+918299890048" class="contact-link">+91 8752641352  </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <div>
+          <ul class="footer-bottom-list">
+
+            <li>
+              <a href="#" class="footer-bottom-link">Where to Find Us</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-bottom-link">Terms of Payment</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-bottom-link">Stats Element</a>
+            </li>
+
+          </ul>
+
+           <p class="copyright"></p>
+        </div> 
+
+        <img src="./assets/images/footer-logo.svg" width="100" height="63" loading="lazy" alt="Volti home">
+
+        <ul class="social-list">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-youtube" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+  </footer>
+
+
+
+
+
+  <!-- 
+        - #BACK TO TOP
+      -->
+
+  <a href="#top" class="back-top-btn" aria-label="go to top" data-go-top-btn>
+    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+  </a>
+
+
+
+
+
+  <!-- 
+        - custom js link
+      -->
+  <!-- <script src="./assets/js/script.js"></script> -->
+
+  <!-- 
+        - ionicon link
+      -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+
+    'use strict';
+
+/**
+ * #PRELOADING
+ */
+const loadElement = document.querySelector("[data-preloader]");
+
+window.addEventListener("load", function () {
+  loadElement.classList.add("loaded");
+  handleScroll(); // run scroll effects once on load
+});
+
+/**
+ * #MOBILE NAVBAR TOGGLE
+ */
+const navbar = document.querySelector("[data-navbar]");
+const navToggler = document.querySelector("[data-nav-toggler]");
+
+const toggleNavbar = function () {
+  navbar.classList.toggle("active");
+  navToggler.classList.toggle("active");
+};
+
+navToggler.addEventListener("click", toggleNavbar);
+
+/**
+ * #SCROLL HANDLING (Header + Back To Top + Reveal)
+ */
+const header = document.querySelector("[data-header]");
+const backTopBtn = document.querySelector("[data-go-top-btn]");
+const revealElements = document.querySelectorAll("[data-reveal]");
+
+const handleScroll = () => {
+  // Sticky header & back-to-top
+  if (window.scrollY >= 100) {
+    header.classList.add("active");
+    backTopBtn.classList.add("active");
+  } else {
+    header.classList.remove("active");
+    backTopBtn.classList.remove("active");
+  }
+
+  // Reveal elements
+  for (let i = 0; i < revealElements.length; i++) {
+    const el = revealElements[i];
+    if (el.getBoundingClientRect().top < window.innerHeight / 1.2) {
+      el.classList.add("revealed");
+    } else {
+      el.classList.remove("revealed");
+    }
+  }
+};
+
+// Debounced scroll listener
+let scrollTimeout;
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(handleScroll, 10);
+});
+
+/**
+ * #FEEDBACK FORM SUBMISSION
+ */
+const feedbackForm = document.getElementById('feedback-form');
+
+if (feedbackForm) {
+  feedbackForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('feedback-email').value;
+    const message = document.getElementById('feedback-message').value;
+
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, message })
+      });
+
+      const result = await response.json();
+      alert(result.message || (result.success ? 'Feedback submitted!' : 'Failed to submit feedback.'));
+
+      if (result.success) {
+        feedbackForm.reset();
+      }
+    } catch (err) {
+      alert('An error occurred. Feedback not submitted.');
+      console.error(err);
+    }
+  });
+}
+
+  </script>
+
+</body>
+
+</html>

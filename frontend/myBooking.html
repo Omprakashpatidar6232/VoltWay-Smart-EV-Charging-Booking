@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltWay - My Bookings</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f8f2;
+            color: #263238;
+        }
+
+        /* Navbar */
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        }
+
+        
+        .logo img {
+            width: 175px;
+            height: auto;
+            display: block;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #70ad32;
+        }
+
+        /* Main Section */
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            color: #263238;
+        }
+
+        .heading p {
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* Booking Card */
+        .booking-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 5px solid #8bc63f;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .card-top h2 {
+            font-size: 20px;
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #e6f6df;
+            color: #398b25;
+        }
+
+        .status.cancelled {
+            background: #ffe5e5;
+            color: #d32f2f;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .detail p:first-child {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .detail p:last-child {
+            font-weight: 600;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .card-bottom {
+            border-top: 1px solid #eee;
+            margin-top: 22px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: 700;
+            color: #70ad32;
+        }
+
+        .cancel-btn {
+            background: #fff;
+            border: 1px solid #e53935;
+            color: #e53935;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .cancel-btn:hover {
+            background: #e53935;
+            color: white;
+        }
+
+        .cancel-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .map-btn {
+            background: #fff;
+            border: 1px solid green;
+            color: green;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .map-btn:hover {
+            background: green;
+            color: white;
+        }
+
+        .map-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        /* Empty State */
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 60px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: #8bc63f;
+            color: white;
+            padding: 11px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .book-btn:hover {
+            background: #70ad32;
+        }
+
+        .message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        @media(max-width: 700px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card-top h2 {
+                font-size: 16px;
+            }
+
+            .card-bottom {
+                gap: 10px;
+            }
+        }
+        .booking-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+       }
+
+</style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">
+        <img src="./assets/images/VoltWay-Logo.png" width="200" height="50" alt="VoltWay home">
+      </a>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="stationPage.html">Stations</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="heading">
+            <h1>My Bookings</h1>
+            <p>View and manage your EV charging reservations.</p>
+        </div>
+
+        <div id="bookingContainer">
+            <div class="message">Loading your bookings...</div>
+        </div>
+        
+    </div>
+
+<script>
+    // Backend API URL
+    const API_URL = "https://voltway-smart-ev-charging-booking-fn8e.onrender.com/api/bookings";
+
+    // Get authentication token
+    function getToken() {
+        return localStorage.getItem("token") ||
+               localStorage.getItem("jwtToken") ||
+               localStorage.getItem("authToken");
+    }
+
+    const container = document.getElementById("bookingContainer");
+
+    // Prevent HTML injection
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    // Format booking date
+    function formatDate(date) {
+        if (!date) return "Not available";
+
+        const d = new Date(date);
+
+        if (isNaN(d.getTime())) return escapeHTML(date);
+
+        return d.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // Load bookings
+    async function loadBookings() {
+        const token = getToken();
+
+        if (!token) {
+            container.innerHTML = `
+                <div class="empty">
+                    <h2>Please Login First</h2>
+                    <p>You need to login to view your bookings.</p>
+                    <a href="Sign.html" class="book-btn">Login</a>
+                </div>
+            `;
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/my-bookings`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                container.innerHTML = `
+                    <div class="empty">
+                        <h2>Session Expired</h2>
+                        <p>Please login again.</p>
+                        <a href="Sign.html" class="book-btn">Login</a>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to load bookings");
+            }
+
+            const bookings = Array.isArray(result)
+                ? result
+                : result.bookings || result.data?.bookings || [];
+
+            displayBookings(bookings);
+
+        } catch (error) {
+            console.error("Booking Error:", error);
+
+            container.innerHTML = `
+                <div class="empty">
+                    <h2>Something Went Wrong</h2>
+                    <p>${escapeHTML(error.message)}</p>
+                    <button class="book-btn" onclick="loadBookings()">
+                        Try Again
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    // Display bookings
+    function displayBookings(bookings) {
+        if (!bookings.length) {
+            container.innerHTML = `
+                <div class="empty">
+                    <h2>No Bookings Found</h2>
+                    <p>You haven't booked any EV charging stations yet.</p>
+                    <a href="stationPage.html" class="book-btn">
+                        Book a Charging Slot
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = bookings.map(booking => {
+
+            const status = String(booking.status || "Pending").toLowerCase();
+            const cancelled = status === "cancelled";
+
+            const stationName =
+                booking.stationName ||
+                booking.stationId?.name ||
+                "EV Charging Station";
+
+            const address =
+                booking.stationAddress ||
+                booking.stationId?.address ||
+                "Address not available";
+
+            return `
+                <div class="booking-card">
+
+                    <div class="card-top">
+                        <h2>${escapeHTML(stationName)}</h2>
+
+                        <span class="status ${cancelled ? "cancelled" : ""}">
+                            ${escapeHTML(booking.status || "Pending")}
+                        </span>
+                    </div>
+
+                    <div class="details">
+
+                        <div class="detail">
+                            <p>Booking ID</p>
+                            <p>${escapeHTML(booking._id)}</p>
+                        </div>
+
+                        <div class="detail">
+                            <p>Booking Date</p>
+                            <p>${formatDate(booking.bookingDate)}</p>
+                        </div>
+
+                        <div class="detail">
+                            <p>Booking Time</p>
+                            <p>${escapeHTML(booking.bookingTime || "N/A")}</p>
+                        </div>
+
+                        <div class="detail">
+                            <p>Vehicle Number</p>
+                            <p>${escapeHTML(booking.vehicleNumber || "N/A")}</p>
+                        </div>
+
+                        <div class="detail">
+                            <p>Charging Duration</p>
+                            <p>
+                                ${escapeHTML(booking.chargingDuration ?? "N/A")}
+                                ${booking.chargingDuration != null ? "Hours" : ""}
+                            </p>
+                        </div>
+
+                        <div class="detail">
+                            <p>Station Address</p>
+                            <p>${escapeHTML(address)}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <p style="color:#888;font-size:13px;">
+                                Total Amount
+                            </p>
+                            <div class="price">
+                                ₹${escapeHTML(booking.totalAmount ?? 0)}
+                            </div>
+                        </div>
+
+                        <div class="booking-actions">
+
+
+                            <button class="map-btn">
+                                Show on Map
+                            </button>
+                            
+
+                            ${
+                                cancelled
+                                ? `<span style="color:#d32f2f;font-weight:600;">
+                                       Booking Cancelled
+                                   </span>`
+                                : `
+                                    <button class="cancel-btn"
+                                        data-booking-id="${escapeHTML(booking._id)}">
+                                        Cancel Booking
+                                    </button>
+                                  `
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+    }
+
+    // Cancel booking
+    async function cancelBooking(bookingId) {
+        if (!confirm("Are you sure you want to cancel this booking?")) {
+            return;
+        }
+
+        const token = getToken();
+
+        try {
+            const response = await fetch(
+                `${API_URL}/${encodeURIComponent(bookingId)}/cancel`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Cancellation failed");
+            }
+
+            alert("Booking cancelled successfully!");
+
+            // Refresh booking list
+            loadBookings();
+
+        } catch (error) {
+            console.error("Cancellation Error:", error);
+            alert(error.message);
+        }
+    }
+
+    // Handle cancel button clicks
+    container.addEventListener("click", function(event) {
+        const button = event.target.closest(".cancel-btn");
+
+        if (button) {
+            cancelBooking(button.dataset.bookingId);
+        }
+    });
+
+    // Load bookings when page opens
+    loadBookings();
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoltWay - Book Charging Slot</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f5f9f2, #edf5e9);
+        color: #263528;
+        min-height: 100vh;
+        transform: none;
+    }
+
+    /* ================= HEADER ================= */
+
+    header {
+        background: linear-gradient(110deg, #e7f0d8, #f8f9f5);
+        padding: 15px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #dce9d5;
+        box-shadow: 0 4px 18px rgba(35, 70, 30, 0.07);
+    }
+
+    header h2 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    header a {
+        text-decoration: none;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    .logo img {
+        width: 175px;
+        height: auto;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+        transform: scale(1.04);
+    }
+
+    .logo-text {
+        font-size: 25px;
+        font-weight: 800;
+        color: #172117;
+    }
+
+    .logo-text span {
+        color: #75b82a;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #75b82a, #4d941c);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 5px 15px rgba(117, 184, 42, 0.25);
+        transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+        background: linear-gradient(135deg, #5b941c, #367512);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(91, 148, 28, 0.35);
+    }
+
+    .action-btn:active {
+        transform: scale(0.96);
+    }
+
+    .action-btn:focus-visible {
+        outline: 3px solid rgba(117, 184, 42, 0.4);
+        outline-offset: 3px;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+
+    .container {
+        max-width: 950px;
+        margin: 45px auto;
+        padding: 0 20px;
+    }
+
+    /* ================= PAGE TITLE ================= */
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .page-title h1 {
+        color: #238b45;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: -0.7px;
+    }
+
+    .page-title p {
+        color: #788578;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* ================= BOOKING CARD ================= */
+
+    .booking-card {
+        background: #ffffff;
+        padding: 32px;
+        border-radius: 18px;
+        border: 1px solid #e8efe5;
+        box-shadow: 0 8px 30px rgba(35, 70, 30, 0.07);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+    .booking-card:hover {
+        box-shadow: 0 12px 35px rgba(35, 70, 30, 0.11);
+        transform: translateY(-2px);
+    }
+
+    .booking-card h3 {
+        margin-top: 0;
+        color: #238b45;
+        font-size: 19px;
+        font-weight: 700;
+        border-bottom: 1px solid #eaf0e7;
+        padding-bottom: 15px;
+        margin-bottom: 22px;
+    }
+
+    /* ================= STATION INFORMATION ================= */
+
+    .station-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .info-item {
+        background: linear-gradient(135deg, #f5f9f2, #edf5e9);
+        padding: 17px;
+        border-radius: 12px;
+        border: 1px solid #e3eddd;
+        transition: all 0.3s ease;
+    }
+
+    .info-item:hover {
+        background: #eaf4e5;
+        border-color: #b9d6a9;
+        transform: translateY(-2px);
+    }
+
+    .info-item small {
+        color: #758271;
+        display: block;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .info-item strong {
+        color: #263d29;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    /* ================= FORM ================= */
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #344b36;
+        margin-bottom: 9px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 14px 15px;
+        border: 1px solid #dce6d8;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        background: #fbfdf9;
+        color: #263528;
+        transition: all 0.3s ease;
+    }
+
+    input:hover,
+    select:hover {
+        border-color: #a6c895;
+    }
+
+    input:focus,
+    select:focus {
+        border-color: #75b82a;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(117, 184, 42, 0.12);
+    }
+
+    input::placeholder {
+        color: #a0aaa0;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    /* ================= PRICE BOX ================= */
+
+    .price-box {
+        background: linear-gradient(135deg, #f0f8e9, #e7f3df);
+        padding: 24px;
+        border-radius: 14px;
+        margin-top: 20px;
+        border: 1px solid #d9e9ce;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 13px 0;
+        font-size: 14px;
+        color: #536451;
+    }
+
+    .price-row.total {
+        border-top: 1px dashed #b9d4aa;
+        padding-top: 17px;
+        margin-top: 18px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #238b45;
+    }
+
+    /* ================= CONFIRM BUTTON ================= */
+
+    .confirm-btn {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #75b82a, #238b45);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        margin-top: 22px;
+        box-shadow: 0 6px 18px rgba(35, 139, 69, 0.22);
+        transition: all 0.3s ease;
+    }
+
+    .confirm-btn:hover {
+        background: linear-gradient(135deg, #5b941c, #176d34);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(35, 139, 69, 0.3);
+    }
+
+    .confirm-btn:active {
+        transform: scale(0.98);
+    }
+
+    .confirm-btn:disabled {
+        background: #aab3a6;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* ================= NOTE ================= */
+
+    .note {
+        color: #879286;
+        font-size: 12px;
+        margin-top: 14px;
+        line-height: 1.8;
+    }
+
+    /* ================= SUCCESS BOX ================= */
+
+    .success-box {
+        display: none;
+        background: linear-gradient(135deg, #eff8ef, #e4f3e2);
+        border: 1px solid #a5d6a7;
+        padding: 28px;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 25px;
+        box-shadow: 0 6px 20px rgba(35, 139, 69, 0.08);
+    }
+
+    .success-box h2 {
+        color: #238b45;
+        margin-bottom: 12px;
+    }
+
+    .success-box p {
+        color: #536451;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .success-box button {
+        padding: 12px 24px;
+        border: none;
+        background: linear-gradient(135deg, #75b82a, #238b45);
+        color: white;
+        border-radius: 9px;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+        margin-top: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .success-box button:hover {
+        background: #176d34;
+        transform: translateY(-2px);
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+
+    @media (max-width: 768px) {
+        .container {
+            margin: 30px auto;
+        }
+
+        .booking-card {
+            padding: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 27px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        header {
+            padding: 13px 16px;
+        }
+
+        .logo img {
+            width: 125px;
+        }
+
+        .action-btn {
+            padding: 10px 14px;
+            font-size: 12px;
+        }
+
+        .container {
+            margin: 25px auto;
+            padding: 0 14px;
+        }
+
+        .booking-card {
+            padding: 20px;
+            border-radius: 13px;
+        }
+
+        .station-info,
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .page-title h1 {
+            font-size: 24px;
+        }
+
+        .page-title p {
+            font-size: 13px;
+        }
+
+        .price-box {
+            padding: 18px;
+        }
+
+        .confirm-btn {
+            font-size: 14px;
+            padding: 14px;
+        }
+    }
+</style>
+
+    
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+      <img src="./assets/images/VoltWay-Logo.png" alt="VoltWay Logo">
+    </a>
+        <a href="myBooking.html" class = "action-btn">My Bookings</a>
+    </header>
+
+    <div class="container">
+
+        <div class="page-title">
+            <h1>Book Your Charging Slot</h1>
+            <p>Choose your preferred date and time to charge your EV.</p>
+        </div>
+
+        <!-- Station Details -->
+
+        <div class="booking-card">
+
+            <h3>Selected Charging Station</h3>
+
+            <div class="station-info">
+
+                <div class="info-item">
+                    <small>Station Name</small>
+                    <strong id="stationName">Loading...</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Station Mobile</small>
+                    <strong id="stationMobile">Not available</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Address</small>
+                    <strong id="stationAddress">Loading...</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Charging Speed</small>
+                    <strong id="chargingSpeed">Not available</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Available Ports</small>
+                    <strong id="availablePorts">Not available</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Booking Form -->
+
+        <div class="booking-card" id="bookingFormCard">
+
+            <h3>Choose Your Charging Slot</h3>
+
+            <form id="bookingForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="bookingDate">Select Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingTime">Select Time Slot</label>
+
+                        <select id="bookingTime" required>
+                            <option value="">Choose time</option>
+                            <option value="08:00">08:00 AM - 09:00 AM</option>
+                            <option value="09:00">09:00 AM - 10:00 AM</option>
+                            <option value="10:00">10:00 AM - 11:00 AM</option>
+                            <option value="11:00">11:00 AM - 12:00 PM</option>
+                            <option value="12:00">12:00 PM - 01:00 PM</option>
+                            <option value="13:00">01:00 PM - 02:00 PM</option>
+                            <option value="14:00">02:00 PM - 03:00 PM</option>
+                            <option value="15:00">03:00 PM - 04:00 PM</option>
+                            <option value="16:00">04:00 PM - 05:00 PM</option>
+                            <option value="17:00">05:00 PM - 06:00 PM</option>
+                            <option value="18:00">06:00 PM - 07:00 PM</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="duration">Charging Duration</label>
+
+                        <select id="duration" required>
+                            <option value="">Choose duration</option>
+                            <option value="1">1 Hour</option>
+                            <option value="2">2 Hours</option>
+                            <option value="3">3 Hours</option>
+                            <option value="4">4 Hours</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleNumber">Vehicle Number</label>
+                        <input type="text" id="vehicleNumber"
+                            placeholder="e.g. MP09AB1234"
+                            maxlength="15" required>
+                    </div>
+
+                </div>
+
+                <!-- Price Details -->
+
+                <div class="price-box">
+
+                    <div class="price-row">
+                        <span>Price per hour</span>
+                        <strong>₹50</strong>
+                    </div>
+
+                    <div class="price-row">
+                        <span>Charging Duration</span>
+                        <strong id="selectedDuration">0 Hours</strong>
+                    </div>
+
+                    <div class="price-row total">
+                        <span>Estimated Total</span>
+                        <span id="totalPrice">₹0</span>
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    Note: This is a demonstration booking page.
+                    The displayed price is an estimated sample price.
+                    No payment will be processed.
+                </p>
+
+                <button type="submit" class="confirm-btn" id="confirmBtn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Booking Success -->
+
+        <div class="success-box" id="successBox">
+
+            <h2>✓ Booking Confirmed!</h2>
+
+            <p>Your charging slot has been selected successfully.</p>
+
+            <p>
+                <strong>Booking ID:</strong>
+                <span id="bookingId"></span>
+            </p>
+
+            <p>
+                <strong>Station:</strong>
+                <span id="successStation"></span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span id="successDate"></span>
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                <span id="successTime"></span>
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                <span id="successAmount"></span>
+            </p>
+
+            <button onclick="window.location.href='booking2.html'">
+                Back to Stations
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+       
+const API_URL = "https://voltway-smart-ev-charging-booking-fn8e.onrender.com/api/bookings";
+const PRICE_PER_HOUR = 50;
+
+// 1. Get selected station
+const station = JSON.parse(
+    localStorage.getItem("selectedStation") || "null"
+);
+
+if (!station) {
+    alert("Please select a charging station first.");
+    window.location.href = "booking2.html";
+}
+
+// 2. Display station details
+function getValue(...values) {
+    return values.find(value =>
+        value !== undefined &&
+        value !== null &&
+        String(value).trim() !== ""
+    );
+}
+
+if (station) {
+    document.getElementById("stationName").textContent =
+        getValue(station.name, "Charging Station");
+
+    document.getElementById("stationAddress").textContent =
+        getValue(station.address, "Address not available");
+
+    document.getElementById("stationMobile").textContent =
+        getValue(
+            station.MobileNo,
+            station.mobileNo,
+            station.phone,
+            station.phoneNumber,
+            "Not available"
+        );
+
+    document.getElementById("chargingSpeed").textContent =
+        getValue(station.chargingSpeed, "Not available");
+
+    document.getElementById("availablePorts").textContent =
+        getValue(station.availablePorts, "Not available");
+}
+
+// 3. Set minimum booking date
+const dateInput = document.getElementById("bookingDate");
+
+const today = new Date();
+
+const localDate =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+dateInput.min = localDate;
+dateInput.value = localDate;
+
+// 4. Calculate estimated price
+const durationInput = document.getElementById("duration");
+
+const selectedDuration =
+    document.getElementById("selectedDuration");
+
+const totalPrice =
+    document.getElementById("totalPrice");
+
+function calculatePrice() {
+    const hours = Number(durationInput.value) || 0;
+
+    selectedDuration.textContent = hours + " Hours";
+
+    totalPrice.textContent =
+        "₹" + (hours * PRICE_PER_HOUR);
+}
+
+durationInput.addEventListener("change", calculatePrice);
+
+// 5. Submit booking to backend
+document.getElementById("bookingForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const confirmBtn =
+            document.getElementById("confirmBtn");
+
+        const date = dateInput.value;
+
+        const time =
+            document.getElementById("bookingTime").value;
+
+        const duration =
+            Number(durationInput.value);
+
+        const vehicleNumber =
+            document.getElementById("vehicleNumber")
+                .value.trim().toUpperCase();
+
+        // Get station MongoDB ID
+        const stationId =
+        station?.stationId || station?._id || station?.id;
+
+console.log("Station ID received in booking3:", stationId);
+
+        // Get JWT token saved during login
+        const token =
+            localStorage.getItem("token") ||
+            localStorage.getItem("jwtToken") ||
+            localStorage.getItem("authToken");
+
+        // Validate station
+        if (!stationId) {
+            alert("Station ID is missing. Please select the station again.");
+            return;
+        }
+
+        // Validate login
+        if (!token) {
+            alert("Login token not found. Please login again.");
+            return;
+        }
+
+        // Validate form
+        if (!date || !time || !duration || !vehicleNumber) {
+            alert("Please fill in all booking details.");
+            return;
+        }
+
+        if (date < localDate) {
+            alert("Please select today or a future date.");
+            return;
+        }
+
+        // Prepare booking data
+        const bookingData = {
+            stationId: stationId,
+            bookingDate: date,
+            bookingTime: time,
+            chargingDuration: duration,
+            vehicleNumber: vehicleNumber
+        };
+
+        try {
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = "Booking...";
+
+            // Send booking to Express backend
+            const response = await fetch(API_URL, {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+
+                body: JSON.stringify(bookingData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Booking failed."
+                );
+            }
+
+            // Booking successfully saved in MongoDB
+            const booking = result.booking;
+
+            // Display confirmation
+            document.getElementById("bookingId").textContent =
+                booking._id;
+
+            document.getElementById("successStation").textContent =
+                booking.stationName;
+
+            document.getElementById("successDate").textContent =
+                date;
+
+            document.getElementById("successTime").textContent =
+                time;
+
+            document.getElementById("successAmount").textContent =
+                "₹" + booking.totalAmount;
+
+            // Store last successful booking for confirmation page use
+            localStorage.setItem(
+                "voltwayLastBooking",
+                JSON.stringify(booking)
+            );
+
+            document.getElementById("bookingFormCard").style.display =
+                "none";
+
+            document.getElementById("successBox").style.display =
+                "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } catch (error) {
+            console.error("Booking error:", error);
+
+            alert(error.message);
+
+        } finally {
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Confirm Booking";
+        }
+    }
+);
+
+
+    </script>
+
+</body>
+</html>

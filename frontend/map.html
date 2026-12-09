@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoltWay - Station Directions</title>
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f8f4;
+        }
+
+        header {
+            background: #238b45;
+            color: white;
+            padding: 16px 25px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .container {
+            display: flex;
+            height: calc(100vh - 58px);
+        }
+
+        .sidebar {
+            width: 350px;
+            padding: 24px;
+            background: white;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 500;
+        }
+
+        .sidebar h2 {
+            color: #238b45;
+            margin-top: 0;
+            font-size: 23px;
+        }
+
+        .details {
+            padding: 18px;
+            background: #f0f8f1;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #e0eddf;
+        }
+
+        .details p {
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            margin: 12px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .details strong {
+            color: #222;
+        }
+
+        #stationPhone {
+            color: #238b45;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #stationPhone:hover {
+            text-decoration: underline;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #f5f8f4;
+            color: #238b45;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 18px;
+            background: #238b45;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #176d34;
+        }
+
+        #map {
+            flex: 1;
+            height: 100%;
+            min-width: 0;
+        }
+
+        .leaflet-routing-container {
+            max-height: 280px;
+            overflow-y: auto;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+
+        @media(max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: none;
+            }
+
+            #map {
+                height: 65vh;
+                min-height: 400px;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>VoltWay - Your Route</h2>
+    </header>
+
+    <div class="container">
+
+        <div class="sidebar">
+
+            <h2>Trip Details</h2>
+
+            <div class="details">
+
+                <p>
+                    <strong>Starting Location:</strong><br>
+                    <span id="from">Getting your location...</span>
+                </p>
+
+                <p>
+                    <strong>Selected Station:</strong><br>
+                    <span id="to">Loading station...</span>
+                </p>
+
+                <p>
+                    <strong>Station Mobile:</strong><br>
+                    <a id="stationPhone">Not available</a>
+                </p>
+
+                <p>
+                    <strong>Distance:</strong><br>
+                    <span id="distance">-</span>
+                </p>
+
+                <p>
+                    <strong>Estimated Time:</strong><br>
+                    <span id="duration">-</span>
+                </p>
+
+            </div>
+
+            <p id="message">Finding your route...</p>
+
+            <a href="booking2.html" class="back-btn">
+                ← Back to Stations
+            </a>
+
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+    <script>
+
+        // 1. Initialize map
+
+        const map = L.map("map").setView([23.2599, 77.4126], 12);
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+
+        // 2. Get HTML elements
+
+        const fromElement = document.getElementById("from");
+        const toElement = document.getElementById("to");
+        const phoneElement = document.getElementById("stationPhone");
+        const distanceElement = document.getElementById("distance");
+        const durationElement = document.getElementById("duration");
+        const messageElement = document.getElementById("message");
+
+
+        // 3. Read selected station
+
+        let selectedStation = null;
+
+        try {
+
+            selectedStation = JSON.parse(
+                localStorage.getItem("selectedStation") || "null"
+            );
+
+        } catch (error) {
+
+            console.error("Invalid selected station:", error);
+
+        }
+
+
+        // 4. Helper: find mobile number
+
+        function getStationPhone(station) {
+
+            if (!station) return "";
+
+            const possibleNumbers = [
+                station.MobileNo,
+                station.mobileNo,
+                station.mobile,
+                station.phone,
+                station.phoneNumber,
+                station.contactNumber,
+                station.contact,
+                station.stationMobile,
+                station.branchStations?.[0]?.MobileNo,
+                station.branchStations?.[0]?.mobileNo,
+                station.branchStations?.[0]?.phone
+            ];
+
+            const number = possibleNumbers.find(value =>
+                value !== undefined &&
+                value !== null &&
+                String(value).trim() !== ""
+            );
+
+            return number ? String(number).trim() : "";
+
+        }
+
+
+        // 5. Display mobile number
+
+        function displayPhone(station) {
+
+            const phone = getStationPhone(station);
+
+            console.log("Selected station data:", station);
+            console.log("Mobile number found:", phone);
+
+            if (phone) {
+
+                phoneElement.textContent = phone;
+                phoneElement.href = "tel:" + phone;
+
+            } else {
+
+                phoneElement.textContent = "Not available";
+                phoneElement.removeAttribute("href");
+
+            }
+
+        }
+
+
+        // 6. Check station
+
+        if (!selectedStation) {
+
+            messageElement.textContent =
+                "No station selected. Please go back and select a station.";
+
+        } else {
+
+            let stationLat;
+            let stationLng;
+
+            if (
+                selectedStation.location &&
+                Array.isArray(selectedStation.location.coordinates)
+            ) {
+
+                stationLng = Number(
+                    selectedStation.location.coordinates[0]
+                );
+
+                stationLat = Number(
+                    selectedStation.location.coordinates[1]
+                );
+
+            } else {
+
+                stationLat = Number(selectedStation.lat);
+                stationLng = Number(selectedStation.lng);
+
+            }
+
+
+            // Validate coordinates
+
+            if (
+                !Number.isFinite(stationLat) ||
+                !Number.isFinite(stationLng) ||
+                Math.abs(stationLat) > 90 ||
+                Math.abs(stationLng) > 180
+            ) {
+
+                messageElement.textContent =
+                    "Invalid station coordinates. Please select the station again.";
+
+            } else {
+
+                // 7. Display station information
+
+                const stationName =
+                    selectedStation.name || "Charging Station";
+
+                const stationAddress =
+                    selectedStation.address || "Address not available";
+
+                toElement.textContent =
+                    stationName + ", " + stationAddress;
+
+                displayPhone(selectedStation);
+
+
+                // 8. Create station marker
+
+                const stationLocation = L.latLng(
+                    stationLat,
+                    stationLng
+                );
+
+                L.marker(stationLocation)
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>" +
+                        escapeHTML(stationName) +
+                        "</b><br>" +
+                        escapeHTML(stationAddress)
+                    );
+
+                map.setView(stationLocation, 14);
+
+
+                // 9. Get user's GPS location
+
+                if (navigator.geolocation) {
+
+                    navigator.geolocation.getCurrentPosition(
+
+                        function(position) {
+
+                            const userLocation = L.latLng(
+                                position.coords.latitude,
+                                position.coords.longitude
+                            );
+
+                            fromElement.textContent =
+                                "Your current GPS location";
+
+                            L.marker(userLocation)
+                                .addTo(map)
+                                .bindPopup("You are here");
+
+                            messageElement.textContent =
+                                "Calculating your driving route...";
+
+
+                            // 10. Routing
+
+                            const routingControl =
+                                L.Routing.control({
+
+                                    waypoints: [
+                                        userLocation,
+                                        stationLocation
+                                    ],
+
+                                    router: L.Routing.osrmv1({
+
+                                        serviceUrl:
+                                            "https://router.project-osrm.org/route/v1",
+
+                                        profile: "driving"
+
+                                    }),
+
+                                    routeWhileDragging: false,
+                                    showAlternatives: true,
+                                    fitSelectedRoutes: true,
+
+                                    lineOptions: {
+
+                                        styles: [{
+                                            color: "#238b45",
+                                            opacity: 0.9,
+                                            weight: 6
+                                        }]
+
+                                    },
+
+                                    createMarker: function() {
+                                        return null;
+                                    },
+
+                                    collapsible: true
+
+                                });
+
+
+                            routingControl.on(
+                                "routesfound",
+                                function(event) {
+
+                                    const route = event.routes[0];
+
+                                    const km = (
+                                        route.summary.totalDistance / 1000
+                                    ).toFixed(2);
+
+                                    const minutes = Math.round(
+                                        route.summary.totalTime / 60
+                                    );
+
+                                    distanceElement.textContent =
+                                        km + " km";
+
+                                    durationElement.textContent =
+                                        minutes + " minutes";
+
+                                    messageElement.textContent =
+                                        "Route found successfully! Follow the green route on the map.";
+
+                                }
+                            );
+
+
+                            routingControl.on(
+                                "routingerror",
+                                function() {
+
+                                    messageElement.textContent =
+                                        "Unable to calculate driving route. Please try again.";
+
+                                }
+                            );
+
+                            routingControl.addTo(map);
+
+                        },
+
+                        function(error) {
+
+                            console.error("GPS error:", error.message);
+
+                            fromElement.textContent =
+                                "GPS location unavailable";
+
+                            messageElement.textContent =
+                                "Please allow location permission to calculate the route.";
+
+                            map.setView(stationLocation, 15);
+
+                        },
+
+                        {
+                            enableHighAccuracy: true,
+                            timeout: 15000,
+                            maximumAge: 0
+                        }
+
+                    );
+
+                } else {
+
+                    fromElement.textContent = "GPS not supported";
+
+                    messageElement.textContent =
+                        "Your browser does not support GPS location.";
+
+                }
+
+            }
+
+        }
+
+
+        // 11. Escape HTML
+
+        function escapeHTML(value) {
+
+            return String(value).replace(
+                /[&<>"']/g,
+                function(character) {
+
+                    const entities = {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    };
+
+                    return entities[character];
+
+                }
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
